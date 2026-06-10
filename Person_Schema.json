@@ -13,17 +13,17 @@
             "unevaluatedProperties": false,
             "properties": {
                 "xmlns": {
-                   "type": "string",
-                   "default": "http://www.spase-group.org/data/schema"
+                    "type": "string",
+                    "default": "http://www.spase-group.org/data/schema"
                 },
                 "xmlns:xsi": {
-                   "type": "string",
-                   "default": "http://www.w3.org/2001/XMLSchema-instance"
+                    "type": "string",
+                    "default": "http://www.w3.org/2001/XMLSchema-instance"
                 },       
                 "xsi:schemaLocation": {
-                   "type": "string",
-                   "default": "https://www.spase-group.org/data/schema https://www.spase-group.org/data/schema/spase-2.7.1.xsd"
-                },                
+                    "type": "string",
+                    "default": "https://www.spase-group.org/data/schema https://www.spase-group.org/data/schema/spase-2.7.1.xsd"
+                },
                 "Version": {
                     "type": "string",
                     "description": "Indicates the release identifier. When used to indicate the release of the SPASE data model, it is a in the form \"Major.Minor.Fix\" where Major: A significant change in the architecture of the model or rewrite of the implementation. This includes major changes in design or implementation language. This number starts at 0 (zero). Minor: An addition of terms or features that require changes in documentation/external API. This number starts at 0 (zero). Fix: Any change that does not require documentation/external API changes. This number starts at 0 (zero).",
@@ -39,19 +39,11 @@
                     "unevaluatedProperties": false,
                     "properties": {
                         "Rights": {
-                            "oneOf": [
-                                {
-                                    "type": "array",
-                                    "items": {
-                                        "$ref": "#/$defs/rights"
-                                    },
-                                    "uniqueItems": true,
-                                    "minItems": 2
-                                },
-                                {
-                                    "$ref": "#/$defs/rights"
-                                }
-                            ]
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/$defs/rights"
+                            },
+                            "uniqueItems": true
                         }
                     },
                     "description": "Wrapper element to allow multiple rights for the metadata. Thus, rights properties may be listed as needed to record complex rights characteristics."
@@ -93,35 +85,19 @@
                             "description": "Directions for finding some location written on letters or packages that are to be delivered to that location."
                         },
                         "Email": {
-                            "oneOf": [
-                                {
-                                    "type": "array",
-                                    "items": {
-                                        "type": "string"
-                                    },
-                                    "minItems": 2,
-                                    "uniqueItems": true
-                                },
-                                {
-                                    "type": "string"
-                                }
-                            ],
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "uniqueItems": true,
                             "description": "The electronic address at which the individual may be contacted expressed in the form \"local-part@domain\"."
                         },
                         "PhoneNumber": {
-                            "oneOf": [
-                                {
-                                    "type": "array",
-                                    "items": {
-                                        "type": "string"
-                                    },
-                                    "minItems": 2,
-                                    "uniqueItems": true
-                                },
-                                {
-                                    "type": "string"
-                                }
-                            ],
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "uniqueItems": true,
                             "description": "The symbols and numerals required to contact an individual by telephone. The string may contain punctuation marks such as dash \"-\" or dot \".\" to separate fields within the string."
                         },
                         "FaxNumber": {
@@ -137,19 +113,11 @@
                             "description": "Information which is useful or important for the understanding of a value or parameter."
                         },
                         "RORIdentifier": {
-                            "oneOf": [
-                                {
-                                    "type": "array",
-                                    "items": {
-                                        "type": "string"
-                                    },
-                                    "minItems": 2,
-                                    "uniqueItems": true
-                                },
-                                {
-                                    "type": "string"
-                                }
-                            ],
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "uniqueItems": true,
                             "description": "The assigned Research Organization Registry (ROR) identifier, see https://ror.org/."
                         },
                         "Extension": {}
