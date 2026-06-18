@@ -437,6 +437,7 @@
                                     "Earth.Magnetosphere.RadiationBelt",
                                     "Earth.Magnetosphere.RingCurrent",
                                     "Earth.Moon",
+                                    "Earth.NearSurface",
                                     "Earth.NearSurface.Atmosphere",
                                     "Earth.NearSurface.AuroralRegion",
                                     "Earth.NearSurface.EquatorialRegion",
@@ -1849,7 +1850,8 @@
                         "AtomicNumber": {
                             "type": "array",
                             "items": {
-                                "type": "number"
+                                "type": "string",
+                                "pattern": "^\\d+$"
                             },
                             "uniqueItems": true,
                             "description": "The number of protons in the nucleus of an atom."

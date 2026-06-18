@@ -604,6 +604,7 @@
                                             "Earth.Magnetosphere.RadiationBelt",
                                             "Earth.Magnetosphere.RingCurrent",
                                             "Earth.Moon",
+                                            "Earth.NearSurface",
                                             "Earth.NearSurface.Atmosphere",
                                             "Earth.NearSurface.AuroralRegion",
                                             "Earth.NearSurface.EquatorialRegion",
