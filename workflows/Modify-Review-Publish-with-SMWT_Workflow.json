@@ -1,0 +1,391 @@
+{
+  "name": "Modify-Review-Publish-with-SMWT",
+  "roles": [
+    "Author",
+    "Reviewer",
+    "Publisher",
+    "Commenter",
+    "SMWT"
+  ],
+  "nodes": [
+    {
+      "id": "Init",
+      "privileges": [
+        {
+          "role": "Author",
+          "privilege": [
+            "create"
+          ]
+        },
+        {
+          "role": "SMWT",
+          "privilege": [
+            "create"
+          ]
+        }
+      ],
+      "readyForUse": false
+    },
+    {
+      "id": "In Progress",
+      "allowValidationErrors": true,
+      "privileges": [
+        {
+          "role": "Author",
+          "privilege": [
+            "edit",
+            "comment",
+            "delete"
+          ]
+        },
+        {
+          "role": "Commenter",
+          "privilege": [
+            "comment"
+          ]
+        },
+        {
+          "role": "SMWT",
+          "privilege": [
+            "edit",
+            "comment",
+            "delete"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Draft",
+      "privileges": [
+        {
+          "role": "Author",
+          "privilege": [
+            "edit",
+            "comment",
+            "delete"
+          ]
+        },
+        {
+          "role": "Commenter",
+          "privilege": [
+            "comment"
+          ]
+        },
+        {
+          "role": "SMWT",
+          "privilege": [
+            "edit",
+            "comment",
+            "delete"
+          ]
+        }
+      ],
+      "readyForUse": false
+    },
+    {
+      "id": "Under Review",
+      "privileges": [
+        {
+          "role": "Author",
+          "privilege": [
+            "comment"
+          ]
+        },
+        {
+          "role": "Reviewer",
+          "privilege": [
+            "comment",
+            "edit"
+          ]
+        },
+        {
+          "role": "Commenter",
+          "privilege": [
+            "comment"
+          ]
+        },
+        {
+          "role": "SMWT",
+          "privilege": [
+            "comment",
+            "edit"
+          ]
+        }
+      ],
+      "readyForUse": false
+    },
+    {
+      "id": "Approved",
+      "privileges": [
+        {
+          "role": "Publisher",
+          "privilege": [
+            "comment",
+            "edit"
+          ]
+        },
+        {
+          "role": "SMWT",
+          "privilege": [
+            "comment",
+            "edit"
+          ]
+        },
+        {
+          "role": "Reviewer",
+          "privilege": [
+            "comment"
+          ]
+        },
+        {
+          "role": "Commenter",
+          "privilege": [
+            "comment"
+          ]
+        },
+        {
+          "role": "Author",
+          "privilege": [
+            "comment"
+          ]
+        }
+      ],
+      "readyForUse": false
+    },
+    {
+      "id": "Published",
+      "privileges": [
+        {
+          "role": "Publisher",
+          "privilege": [
+            "comment"
+          ]
+        },
+        {
+          "role": "Author",
+          "privilege": [
+            "comment"
+          ]
+        },
+        {
+          "role": "Commenter",
+          "privilege": [
+            "comment"
+          ]
+        },
+        {
+          "role": "Reviewer",
+          "privilege": [
+            "comment"
+          ]
+        },
+        {
+          "role": "SMWT",
+          "privilege": [
+            "comment"
+          ]
+        }
+      ],
+      "readyForUse": false
+    },
+    {
+      "id": "Hidden",
+      "privileges": [
+        {
+          "role": "Publisher",
+          "privilege": [
+            "comment"
+          ]
+        },
+        {
+          "role": "Author",
+          "privilege": [
+            "comment"
+          ]
+        }
+      ],
+      "readyForUse": false
+    },
+    {
+      "id": "Deleted"
+    }
+  ],
+  "edges": [
+    {
+      "role": "Author",
+      "source": "Init",
+      "target": "Draft",
+      "label": "Create"
+    },
+    {
+      "role": "Author",
+      "source": "Init",
+      "target": "In Progress",
+      "label": "Save Progress"
+    },
+    {
+      "role": "Author",
+      "source": "In Progress",
+      "target": "Deleted",
+      "label": "Delete"
+    },
+    {
+      "role": "Author",
+      "source": "In Progress",
+      "target": "Draft",
+      "label": "Save as Draft",
+      "notify": false
+    },
+    {
+      "role": "Author",
+      "source": "Draft",
+      "target": "Under Review",
+      "label": "Submit for review (ensure all checks have passed in the 'Draft' box found at the top of the page AND all publisher comments have been addressed first!)",
+      "notify": true
+    },
+    {
+      "role": "Author",
+      "source": "Draft",
+      "target": "Deleted",
+      "label": "Delete",
+      "notify": false
+    },
+    {
+      "role": "Author",
+      "source": "Published",
+      "target": "Draft",
+      "label": "Edit",
+      "notify": false
+    },
+    {
+      "role": "Reviewer",
+      "source": "Under Review",
+      "target": "Draft",
+      "label": "Request Feedback",
+      "notify": true
+    },
+    {
+      "role": "Reviewer",
+      "source": "Under Review",
+      "target": "Approved",
+      "label": "Complete Review",
+      "notify": true
+    },
+    {
+      "role": "Publisher",
+      "source": "Approved",
+      "target": "Published",
+      "label": "Publish",
+      "notify": true
+    },
+    {
+      "role": "Publisher",
+      "source": "Approved",
+      "target": "Under Review",
+      "label": "Deny",
+      "notify": true
+    },
+    {
+      "role": "Publisher",
+      "source": "Published",
+      "target": "Hidden",
+      "label": "Delist",
+      "notify": false
+    },
+    {
+      "role": "Publisher",
+      "source": "Hidden",
+      "target": "Published",
+      "label": "Republish",
+      "notify": true
+    },
+    {
+      "label": "Permanently Delete",
+      "notify": true,
+      "role": "Publisher",
+      "source": "Hidden",
+      "target": "Deleted"
+    },
+    {
+      "role": "SMWT",
+      "source": "Init",
+      "target": "In Progress",
+      "label": "Save Progress"
+    },
+    {
+      "role": "SMWT",
+      "source": "In Progress",
+      "target": "Deleted",
+      "label": "Delete"
+    },
+    {
+      "role": "SMWT",
+      "source": "In Progress",
+      "target": "Draft",
+      "label": "Save as Draft",
+      "notify": false
+    },
+    {
+      "role": "SMWT",
+      "source": "Draft",
+      "target": "Under Review",
+      "label": "Submit for Review (verify all checks have passed in top 'Draft' box first)",
+      "notify": true
+    },
+    {
+      "role": "SMWT",
+      "source": "Draft",
+      "target": "Deleted",
+      "label": "Delete"
+    },
+    {
+      "role": "SMWT",
+      "source": "Published",
+      "target": "Draft",
+      "label": "Edit",
+      "notify": false
+    },
+    {
+      "role": "SMWT",
+      "source": "Under Review",
+      "target": "Approved",
+      "label": "Complete Review",
+      "notify": true
+    },
+    {
+      "role": "SMWT",
+      "source": "Approved",
+      "target": "Under Review",
+      "label": "Deny",
+      "notify": true
+    },
+    {
+      "role": "SMWT",
+      "source": "Approved",
+      "target": "Published",
+      "label": "Publish",
+      "notify": true
+    },
+    {
+      "role": "SMWT",
+      "source": "Published",
+      "target": "Hidden",
+      "label": "Delist",
+      "notify": false
+    },
+    {
+      "role": "SMWT",
+      "source": "Hidden",
+      "target": "Deleted",
+      "label": "Delete Permanently",
+      "notify": true
+    },
+    {
+      "role": "SMWT",
+      "source": "Hidden",
+      "target": "Published",
+      "label": "Republish",
+      "notify": true
+    }
+  ]
+}

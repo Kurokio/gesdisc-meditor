@@ -1,0 +1,18 @@
+{
+    "ui:order": [
+        "*"
+    ],
+    "SPASE_ID": {
+        "ui:widget": "concatenated",
+        "ui:options": {
+            "fields": ["Spase_Person_ResourceID"]
+        }
+    },
+    "Spase": {
+        "Person" : {
+            "ReleaseDate": {
+                "ui:dateFormat": "Z"
+            }
+        }
+    }
+}

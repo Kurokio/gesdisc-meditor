@@ -1,0 +1,479 @@
+{
+    "ui:globalOptions": {
+        "enableMarkdownInDescription": true
+    },
+    "ui:order": [
+        "*"
+    ],
+    "SPASE_ID": {
+        "ui:widget": "concatenated",
+        "ui:options": {
+            "fields": ["Spase_NumericalData_ResourceID"]
+        }
+    },
+    "Spase": {
+        "Status": {
+            "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#Status for definitions for each term."
+        },
+        "MetadataRightsList": {
+            "Rights": {
+                "items": {
+                    "ui:field": "CollapsibleField",
+                    "collapse": {
+                        "field": "ObjectField",
+                        "collapsed": true
+                    }
+                }
+            }
+        },
+        "NumericalData": {
+            "ResourceType": {
+                "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#ResourceType for definitions for each term."
+            },
+            "ResourceHeader": {
+                "ui:field": "CollapsibleField",
+                "collapse": {
+                    "field": "ObjectField",
+                    "collapsed": true
+                },
+                "ReleaseDate": {
+                    "ui:dateFormat": "Z",
+                    "ui:help": "This is a datetime object and should be formatted according to ISO 8601 standards. The time should be UTC (therefore should end with a 'Z'). If this is the first edit to a record (no existing RevisionHistory), make sure to add the old ReleaseDate as a RevisionHistory:RevisionEvent:ReleaseDate with a Note of 'Only known prior ReleaseDate of the metadata' or similar. Also provide the new ReleaseDate in a separate RevisionEvent with a Note summarizing your changes."
+                },
+                "RevisionHistory": {
+                    "ui:field": "CollapsibleField",
+                    "collapse": {
+                        "field": "ObjectField",
+                        "collapsed": true
+                    },
+                    "RevisionEvent": {
+                        "collapse": {
+                            "field": "ArrayField",
+                            "collapsed": true
+                        },
+                        "items": {
+                            "ui:field": "CollapsibleField",
+                            "collapse": {
+                                "field": "ObjectField",
+                                "collapsed": true
+                            },
+                            "ReleaseDate": {
+                                "ui:dateFormat": "Z",
+                                "ui:help": "This is a datetime object and should be formatted according to ISO 8601 standards. The time should be UTC (therefore should end with a 'Z')."
+                            }
+                        }
+                    }
+                },
+                "ExpirationDate": {
+                    "ui:help": "This is a datetime object and should be formatted according to ISO 8601 standards. The time should be UTC (therefore should end with a 'Z')."
+                },
+                "Description": {
+                    "ui:widget": "textarea",
+                    "ui:options": {
+                        "rows": 5
+                    },
+                    "ui:help": "Please refrain from manually entering newline characters to ensure proper displaying on related tools/websites."
+                },
+                "PublicationInfo": {
+                    "ui:field": "CollapsibleField",
+                    "collapse": {
+                        "field": "ObjectField",
+                        "collapsed": true
+                    },
+                    "Authors": {
+                        "ui:help": "If person(s), follow the format: Last, First(, Middle OR just Middle Initial.). Multiple authors should be separated by semicolons. For example: *'Goddard, Robert H.; Smith III, John H.; Tyson, Neil, deGrasse'*"
+                    },
+                    "PublishedBy": {
+                        "ui:help": "Multiple publishers should be separated by semicolons. If possible, the name should be identical to the name found on ror.org. For example: *'Goddard Space Flight Center; European Space Agency'*"
+                    },
+                    "PublicationDate": {
+                        "ui:dateFormat": "Z",
+                        "ui:help": "This is a datetime object and should be formatted according to ISO 8601 standards. The time should be UTC (therefore should end with a 'Z')."
+                    }
+                },
+                "Contact": {
+                    "ui:field": "CollapsibleField",
+                    "collapse": {
+                        "field": "ArrayField",
+                        "collapsed": true
+                    },
+                    "Role": {
+                        "ui:widget": "multi-select",
+                        "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#Role for definitions for each term."
+                    },
+                    "StartDate": {
+                        "ui:dateFormat": "Z",
+                        "ui:help": "This is a datetime object and should be formatted according to ISO 8601 standards. The time should be UTC (therefore should end with a 'Z')."
+                    },
+                    "StopDate": {
+                        "ui:dateFormat": "Z",
+                        "ui:help": "This is a datetime object and should be formatted according to ISO 8601 standards. The time should be UTC (therefore should end with a 'Z')."
+                    }
+                },
+                "InformationURL": {
+                    "ui:field": "CollapsibleField",
+                    "collapse": {
+                        "field": "ArrayField",
+                        "collapsed": true
+                    },
+                    "items": {
+                        "ui:field": "CollapsibleField",
+                        "collapse": {
+                            "field": "ObjectField",
+                            "collapsed": true
+                        },
+                        "URL": {
+                            "ui:help": "Remember to sanitize your input here -- any '&' characters should be replaced with '&amp;'"
+                        }
+                    }
+                },
+                "Association": {
+                    "AssociationType": {
+                        "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#AssociationType for definitions for each term."
+                    }
+                }
+            },
+            "AccessInformation": {
+                "ui:field": "CollapsibleField",
+                "collapse": {
+                    "field": "ArrayField",
+                    "collapsed": true
+                },
+                "items": {
+                    "ui:field": "CollapsibleField",
+                    "collapse": {
+                        "field": "ObjectField",
+                        "collapsed": true
+                    },
+                    "Availability": {
+                        "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#Availability for definitions for each term."
+                    },
+                    "AccessRights": {
+                        "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#AccessRights for definitions for each term."
+                    },
+                    "AccessURL": {
+                        "ui:field": "CollapsibleField",
+                        "collapse": {
+                            "field": "ArrayField",
+                            "collapsed": true
+                        },
+                        "items": {
+                            "ui:field": "CollapsibleField",
+                            "collapse": {
+                                "field": "ObjectField",
+                                "collapsed": true
+                            },
+                            "URL": {
+                                "ui:help": "Remember to sanitize your input here -- any '&' characters should be replaced with '&amp;'. Note that other SPASE records should not be listed as AccessURLs. Instead, consider accomplishing this linking of SPASE records in an existing one by using the AssociationID or InstrumentID elements or possibly by creating a Collection record and using Member."
+                            },
+                            "Style": {
+                                "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#Style for definitions for each term."
+                            }
+                        }
+                    },
+                    "Format": {
+                        "ui:widget": "multi-select",
+                        "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#Format for definitions for each term."
+                    },
+                    "Encoding": {
+                        "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#Encoding for definitions for each term."
+                    }
+                }
+            },
+            "ProcessingLevel": {
+                "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#ProcessingLevel for definitions for each term."
+            },
+            "MeasurementType": {
+                "ui:widget": "multi-select",
+                "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#MeasurementType for definitions for each term."
+            },
+            "TemporalDescription": {
+                "ui:field": "CollapsibleField",
+                "collapse": {
+                    "field": "ObjectField",
+                    "collapsed": true
+                },
+                "TimeSpan": {
+                    "StartDate": {
+                        "ui:dateFormat": "Z",
+                        "ui:help": "This is a datetime object and should be formatted according to ISO 8601 standards. The time should be UTC (therefore should end with a 'Z')."
+                    },
+                    "StopDate": {
+                        "ui:dateFormat": "Z",
+                        "ui:help": "This is a datetime object and should be formatted according to ISO 8601 standards. The time should be UTC (therefore should end with a 'Z')."
+                    }
+                }
+            },
+            "SpatialCoverage": {
+                "ui:field": "CollapsibleField",
+                "collapse": {
+                    "field": "ArrayField",
+                    "collapsed": true
+                },
+                "CoordinateSystem": {
+                    "CoordinateRepresentation": {
+                        "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#CoordinateRepresentation for definitions for each term."
+                    },
+                    "CoordinateSystemName": {
+                        "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#CoordinateSystemName for definitions for each term."
+                    }
+                }
+            },
+            "SpectralRange": {
+                "ui:widget": "multi-select",
+                "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#SpectralRange for definitions for each term."
+            },
+            "ObservedRegion": {
+                "ui:field": "CollapsibleField",
+                "collapse": {
+                    "field": "ArrayField",
+                    "collapsed": true
+                },
+                "ui:widget": "multi-select",
+                "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#Region for definitions for each term."
+            },
+            "Parameter": {
+                "ui:field": "CollapsibleField",
+                "collapse": {
+                    "field": "ArrayField",
+                    "collapsed": true
+                },
+                "items": {
+                    "ui:field": "CollapsibleField",
+                    "collapse": {
+                        "field": "ObjectField",
+                        "collapsed": true
+                    },
+                    "CoordinateSystem": {
+                        "CoordinateRepresentation": {
+                            "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#CoordinateRepresentation for definitions for each term."
+                        },
+                        "CoordinateSystemName": {
+                            "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#CoordinateSystemName for definitions for each term."
+                        }
+                    },
+                    "RenderingHints": {
+                        "ui:field": "CollapsibleField",
+                        "collapse": {
+                            "field": "ArrayField",
+                            "collapsed": true
+                        },
+                        "RenderingAxis": {
+                            "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#RenderingAxis for definitions for each term."
+                        },
+                        "DisplayType": {
+                            "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#DisplayType for definitions for each term."
+                        },
+                        "ScaleType": {
+                            "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#ScaleType for definitions for each term."
+                        }
+                    },
+                    "Structure": {
+                        "ui:field": "CollapsibleField",
+                        "collapse": {
+                            "field": "ObjectField",
+                            "collapsed": true
+                        },
+                        "items": {
+                            "Element": {
+                                "items": {
+                                    "Qualifier": {
+                                        "ui:widget": "multi-select"
+                                    },
+                                    "RenderingHints": {
+                                        "DisplayType": {
+                                            "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#DisplayType for definitions for each term."
+                                        },
+                                        "ScaleType": {
+                                            "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#ScaleType for definitions for each term."
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "Field": {
+                        "ui:field": "CollapsibleField",
+                        "collapse": {
+                            "field": "ObjectField",
+                            "collapsed": true
+                        },
+                        "items": {
+                            "Qualifier": {
+                                "ui:widget": "multi-select",
+                                "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#Qualifier for definitions for each term."
+                            },
+                            "FieldQuantity": {
+                                "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#FieldQuantity for definitions for each term."
+                            },
+                            "FrequencyRange": {
+                                "ui:field": "CollapsibleField",
+                                "collapse": {
+                                    "field": "ObjectField",
+                                    "collapsed": true
+                                },
+                                "items": {
+                                    "SpectralRange": {
+                                        "ui:widget": "multi-select"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "Particle": {
+                        "ui:field": "CollapsibleField",
+                        "collapse": {
+                            "field": "ObjectField",
+                            "collapsed": true
+                        },
+                        "items": {
+                            "Qualifier": {
+                                "ui:widget": "multi-select",
+                                "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#Qualifier for definitions for each term."
+                            },
+                            "ParticleQuantity": {
+                                "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#ParticleQuantity for definitions for each term."
+                            },
+                            "ParticleType": {
+                                "ui:widget": "multi-select",
+                                "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#ParticleType for definitions for each term."
+                            },
+                            "EnergyRange": {
+                                "ui:field": "CollapsibleField",
+                                "collapse": {
+                                    "field": "ObjectField",
+                                    "collapsed": true
+                                }
+                            },
+                            "AzimuthAngleRange": {
+                                "ui:field": "CollapsibleField",
+                                "collapse": {
+                                    "field": "ObjectField",
+                                    "collapsed": true
+                                }
+                            },
+                            "PolarAngleRange": {
+                                "ui:field": "CollapsibleField",
+                                "collapse": {
+                                    "field": "ObjectField",
+                                    "collapsed": true
+                                }
+                            },
+                            "MassRange": {
+                                "ui:field": "CollapsibleField",
+                                "collapse": {
+                                    "field": "ObjectField",
+                                    "collapsed": true
+                                }
+                            },
+                            "PitchAngleRange": {
+                                "ui:field": "CollapsibleField",
+                                "collapse": {
+                                    "field": "ObjectField",
+                                    "collapsed": true
+                                }
+                            }
+                        }
+                    },
+                    "Wave": {
+                        "ui:field": "CollapsibleField",
+                        "collapse": {
+                            "field": "ObjectField",
+                            "collapsed": true
+                        },
+                        "items": {
+                            "Qualifier": {
+                                "ui:widget": "multi-select",
+                                "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#Qualifier for definitions for each term."
+                            },
+                            "WaveQuantity": {
+                                "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#WaveQuantity for definitions for each term."
+                            },
+                            "WaveType": {
+                                "ui:widget": "multi-select",
+                                "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#WaveType for definitions for each term."
+                            },
+                            "EnergyRange": {
+                                "ui:field": "CollapsibleField",
+                                "collapse": {
+                                    "field": "ObjectField",
+                                    "collapsed": true
+                                }
+                            },
+                            "FrequencyRange": {
+                                "ui:field": "CollapsibleField",
+                                "collapse": {
+                                    "field": "ObjectField",
+                                    "collapsed": true
+                                },
+                                "items": {
+                                    "SpectralRange": {
+                                        "ui:widget": "multi-select"
+                                    }
+                                }
+                            },
+                            "WavelengthRange": {
+                                "ui:field": "CollapsibleField",
+                                "collapse": {
+                                    "field": "ObjectField",
+                                    "collapsed": true
+                                },
+                                "items": {
+                                    "SpectralRange": {
+                                        "ui:widget": "multi-select"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "Mixed": {
+                        "ui:field": "CollapsibleField",
+                        "collapse": {
+                            "field": "ObjectField",
+                            "collapsed": true
+                        },
+                        "items": {
+                            "MixedQuantity": {
+                                "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#MixedQuantity for definitions for each term."
+                            },
+                            "Qualifier": {
+                                "ui:widget": "multi-select",
+                                "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#Qualifier for definitions for each term."
+                            },
+                            "ParticleType": {
+                                "ui:widget": "multi-select",
+                                "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#ParticleType for definitions for each term."
+                            }
+                        }
+                    },
+                    "Support": {
+                        "ui:field": "CollapsibleField",
+                        "collapse": {
+                            "field": "ObjectField",
+                            "collapsed": true
+                        },
+                        "items": {
+                            "Qualifier": {
+                                "ui:widget": "multi-select",
+                                "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#Qualifier for definitions for each term."
+                            },
+                            "SupportQuantity": {
+                                "ui:help": "View https://spase-group.org/data/model/spase-latest/spase-latest_xsd.htm#SupportQuantity for definitions for each term."
+                            }
+                        }
+                    },
+                    "SpatialCoverage": {
+                        "ui:field": "CollapsibleField",
+                        "collapse": {
+                            "field": "ArrayField",
+                            "collapsed": true
+                        }
+                    }
+                }
+            },
+            "Extension": {
+                "ui:help": "Provide your extension metadata as a JSON String. (Ex: To record the HelioViewerID, enter '\"HelioViewerID\": {8}' as the argument."
+            }
+        }
+    }
+}
