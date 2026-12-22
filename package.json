@@ -11,5 +11,8 @@
     "url": "ssh://git@github.com:nasa/gesdisc-meditor.git"
   },
   "author": "",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "regenerator-runtime": "^0.14.1"
+  }
 }

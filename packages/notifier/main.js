@@ -55,22 +55,61 @@ async function handleMessage(message) {
     log.debug('Message received, processing now ', message.getData())
 
     const parsedMessage = JSON.parse(message.getData())
+    const { execFileSync } = require('child_process');
+    const path = require('path');
 
-    try {
-        await sendMail(
+    /*try {
+        var to = parsedMessage.to;
+        // check if leaving "Draft" state
+        if (parsedMessage.subject.includes("Under Review")){
+            // call checkMetadataContact.py to get name of person to be notified
+            console.log("Executing the checkMetadatContact script to find who should be notified");
+            var user = parsedMessage.body.split("document drafted by ");
+            var user = user.join(" ").split(" has been marked by")[0];
+            console.log(`User is ${user}`);
+            var validatorPath = path.join(__dirname, '../validator/');
+            var stdout = execFileSync('/opt/venv/bin/python', [`${validatorPath}checkMetadataContact.py`, user, `${validatorPath}orderedCleanXML.xml`], { encoding: 'utf8'});
+            console.log(`STDOUT: ${stdout}`);
+            // if a list is returned
+            if (Array.isArray(stdout)){
+                if (stdout.length === 1){
+                    var toBeNotified = stdout[0].replace(".", " ");
+                    var filteredTo = to.filter(item => item.includes(toBeNotified));
+                } else {
+                    var toBeNotified = stdout.map(str => str.replaceAll(".", " "));
+                    var filteredTo = to.filter(item => 
+                    toBeNotified.some(sub => item.includes(sub))
+                    );
+                }
+            } else {
+                // email is for curation manager or SMWT General Email
+                if (stdout == "smwt-working-group@lists.nasa.gov"){
+                    var toBeNotified = stdout;
+                } else {
+                    var toBeNotified = stdout.replace(".", " ");
+                }
+                var filteredTo = to.filter(item => item.includes(toBeNotified));
+            }
+            // overwrite 'to' var if toBeNotified uses mEditor
+            if (filteredTo.length > 0) {
+                to = filteredTo;
+            }
+        }
+        */await sendMail(
             parsedMessage.subject,
             parsedMessage.body,
             `${parsedMessage.body}<p>See <a href="${parsedMessage.link.url}">${parsedMessage.link.label}</a> for more details.</p>`,
             parsedMessage.to.join(),
+            //to.join(),
             parsedMessage.cc.join(),
         )
 
         log.debug('Successfully processed message, sending acknowledgement to NATS')
 
         message.ack()
-    } catch (err) {
-        console.error('Failed to process message', err)
-    }
+    //} catch (err) {
+      //  console.error('Failed to process message', err)
+    //}
 }
 
 /**

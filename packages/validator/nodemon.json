@@ -1,0 +1,6 @@
+{
+  "ignore": [
+    "draftJSONs/*",
+    "data.xml"
+  ]
+}

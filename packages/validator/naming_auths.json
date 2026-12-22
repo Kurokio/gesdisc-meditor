@@ -1,0 +1,155 @@
+{
+  "description": "This metadata file acts as the list of record for the Spase Naming Authorities.",
+  "naming_auths": {
+    "ASWS": {
+      "title":"Australian Space Weather Services",
+      "description":"Assigns resource IDs for data registered in the Australian Space Weather Services (ASWS).",
+      "website":"http:\/\/www.sws.bom.gov.au\/World_Data_Centre",
+      "repository":"https:\/\/github.com\/hpde\/ASWS"
+    },
+    "CCMC": {
+      "title":"Community Coordinated Modeling Center",
+      "description":"Assigns resource IDs for data available from the Community Coordinated Modeling Center (CCMC).",
+      "website":"http:\/\/ccmc.gsfc.nasa.gov\/",
+      "repository":"https:\/\/github.com\/hpde\/CCMC"
+    },
+    "CNES": {
+      "title":"Centre National d'Etudes Spatiales",
+      "description":"Assigns resource IDs for data available from the Centre National d'Etudes Spatiales (CNES).",
+      "website":"https:\/\/cnes.fr\/en",
+      "repository":"https:\/\/github.com\/hpde\/CNES"
+    },
+    "CFA": {
+      "title":"The Center for Astrophysics of Harvard & Smithsonian",
+      "description":"Assigns resource IDs for data registered in the The Center for Astrophysics of Harvard & Smithsonian (CFA).",
+      "website":"https:\/\/www.harvard.edu\/",
+      "repository":"https:\/\/github.com\/hpde\/CFA"
+    },
+    "CSA": {
+      "title":"Canadian Space Agency",
+      "description":"Assigns resource IDs for data registered in the Canadian Space Agency (CSA).",
+      "website":"https:\/\/www.asc-csa.gc.ca\/",
+      "repository":"https:\/\/github.com\/hpde\/CSA"
+    },
+    "CSSDP": {
+      "title":"Canadian Space Science Data Portal",
+      "description":"Assigns resource IDs for data registered in the Canadian Space Science Data Portal (CSSDP).",
+      "website":"http:\/\/www.cssdp.ca\/",
+      "repository":"https:\/\/github.com\/hpde\/CSSDP"
+    },
+    "DLR": {
+      "title":"Deutsches Zentrum für Luft- und Raumfahrt",
+      "description":"Assigns resource IDs for data registered in the Deutsches Zentrum für Luft- und Raumfahrt (DLR).",
+      "website":"https:\/\/www.dlr.de\/",
+      "repository":"https:\/\/github.com\/hpde\/DLR"
+    },
+    "DOD": {
+      "title":"Department of Defense",
+      "description":"Assigns resource IDs for data registered in the Department of Defense (DOD).",
+      "website":"https:\/\/www.dlr.de\/",
+      "repository":"https:\/\/github.com\/hpde\/DOD"
+    },
+    "ESA": {
+      "title":"European Space Agency",
+      "description":"Assigns resource IDs for data available from the European Space Agency (ESA).",
+      "website":"http:\/\/www.esa.int\/ESA",
+      "repository":"https:\/\/github.com\/hpde\/ESA" 
+    },
+    "FMI": {
+      "title":"Finnish Meteorlogical Institute",
+      "description":"Assigns resource IDs for data available from the Finnish Meteorlogical Institute (FMI) Space and Earth Observation Centre.",
+      "website":"https:\/\/space.fmi.fi\/",
+      "repository":"https:\/\/github.com\/hpde\/FMI"
+    },
+    "GMU": {
+      "title":"George Mason University",
+      "description":"Assigns resource IDs for data available from George Mason University.",
+      "website":"http:\/\/solar.gmu.edu\/heliophysics",
+      "repository":"https:\/\/github.com\/hpde\/GMU"
+    },
+    "GONG": {
+      "title":"Global Oscillation Network Group",
+      "description":"Assigns resource IDs for data available from the Global Oscillation Network Group (GONG).",
+      "website":"https:\/\/gong.nso.edu\/",
+      "repository":"https:\/\/github.com\/hpde\/GONG"
+    },
+    "HamSCI": {
+      "title":"Ham Radio Science Citizen Investigation",
+      "description":"Assigns resource IDs for data available from the Ham Radio Science Citizen Investigation (HamSCI).",
+      "website":"https:\/\/www.hamsci.org\/",
+      "repository":"https:\/\/github.com\/hpde\/HamSCI"
+    },
+    "INAF": {
+      "title":"Istituto Nazionale Di Astrofisica",
+      "description":"Assigns resource IDs for data available from the Istituto Nazionale Di Astrofisica (INAF).",
+      "website":"http:\/\/www.inaf.it\/",
+      "repository":"https:\/\/github.com\/hpde\/INAF"
+    },
+    "INSU": {
+      "title":"Institut national des sciences de l'Univers",
+      "description":"Assigns resource IDs for data available from the Institut national des sciences de l'Univers (INSU).",
+      "website":"https:\/\/www.insu.cnrs.fr\/",
+      "repository":"https:\/\/github.com\/hpde\/INSU"
+    },
+    "IRF": {
+      "title":"Swedish institute for space physics",
+      "description":"Assigns resource IDs for data available from Swedish institute for space physics(IRF).",
+      "website":"https:\/\/www.irf.se\/",
+      "repository":"https:\/\/github.com\/hpde\/IRF"
+    },
+    "ISWI": {
+      "title":"International Space Weather Initiative",
+      "description":"Assigns resource IDs for data available from the International Space Weather Initiative (ISWI).",
+      "website":"http:\/\/www.iswi-secretariat.org\/",
+      "repository":"https:\/\/github.com\/hpde\/ISWI"
+    },
+    "IUGONET": {
+      "title":"Inter-university Upper atmosphere Global Observation NETwork",
+      "description":"Assigns resource IDs for data available from the Inter-university Upper atmosphere Global Observation NETwork (IUGONET).",
+      "website":"http:\/\/www.iugonet.org\/",
+      "repository":"https:\/\/github.com\/hpde\/IUGONET"
+    },
+    "KASI": {
+      "title":"Korean Astronomy and Space Science Institute",
+      "description":"Assigns resource IDs for data available from the Korean Astronomy and Space Science Institute (KASI).",
+      "website":"https:\/\/www.kasi.re.kr\/eng\/index",
+      "repository":"https:\/\/github.com\/hpde\/KASI"
+    },
+    "KSB-ROB": {
+      "title":"Royal Observatory of Belgium",
+      "description":"SPASE resource descriptions with Royal Observatory of Belgium naming authority.",
+      "website":"https:\/\/www.astro.oma.be\/en",
+      "repository":"https:\/\/github.com\/hpde\/KSB-ROB"
+    },
+    "JAXA": {
+      "title":"Japan Aerospace Exploration Agency",
+      "description":"Assigns resource IDs for data available from the Japan Aerospace Exploration Agency (JAXA).",
+      "website":"http:\/\/global.jaxa.jp\/",
+      "repository":"https:\/\/github.com\/hpde\/JAXA"
+    },
+    "NagoyaU": {
+      "title":"Nagoya University",
+      "description":"Nagoya University is a Japanese national university located in Nagoya, Aichi prefecture, Japan.",
+      "website":"https:\/\/en.nagoya-u.ac.jp\/",
+      "repository":"https:\/\/github.com\/hpde\/NagoyaU"
+    },
+    "NOAA": {
+      "title":"National Oceanic and Atmospheric Administration",
+      "description":"Assigns resource IDs for data registered in National Oceanic and Atmospheric Administration (NOAA) data systems.",
+      "website":"http:\/\/www.nesdis.noaa.gov\/",
+      "repository":"https:\/\/github.com\/hpde\/NOAA"
+    },
+    "NSF": {
+      "title":"National Science Foundation",
+      "description":"Assigns resource IDs for data available from the National Science Foundation (NSF).",
+      "website":"https:\/\/www.nsf.gov\/",
+      "repository":"https:\/\/github.com\/hpde\/NSF"
+    },
+    "UOULU": {
+      "title":"University of Oulu",
+      "description":"Assigns resource IDs for data available from the University of Oulu (UOULU).",
+      "website":"http:\/\/www.spase-group.org\/registry",
+      "repository":"https:\/\/github.com\/hpde\/UOULU"
+    }
+  }
+}

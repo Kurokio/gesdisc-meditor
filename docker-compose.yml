@@ -28,6 +28,51 @@ services:
       - database
       - notebookviewer
 
+  validator:
+    depends_on:
+      - nats
+    container_name: SPASE_Validator
+    build: packages/validator
+    restart: on-failure
+    env_file:
+      - .env
+    working_dir: /usr/src/app/packages/validator
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+      - shared-xml-data:/usr/src/app/packages/xmlConverter/convertedXMLs
+    command: npm run dev
+
+  # The SPASE Viewer Container
+  spase_viewer:
+    image: nginx:alpine
+    container_name: SPASE_Viewer
+    ports:
+      - "127.0.0.1:8080:80"  # You can change 8080 to any open port you prefer
+    volumes:
+      # 1. Mounts your local folder containing (index.html, script.js, style.xsl)
+      # Update the left side './path/to/viewer_source' to match your host layout
+      - ./packages/spase-viewer:/usr/share/nginx/html
+
+      # 2. Maps the shared XML files into Nginx so the browser can fetch them
+      - shared-xml-data:/usr/share/nginx/html/xml_files:ro
+
+  xml_converter:
+    depends_on:
+      - nats
+    container_name: SPASE_XML_Creator
+    build: packages/xmlConverter
+    restart: on-failure
+    env_file:
+      - .env
+    working_dir: /usr/src/app/packages/xmlConverter
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+      - ../.ssh/id_ed25519_bot:/tmp/id_ed25519_bot:ro
+      - shared-xml-data:/usr/src/app/packages/xmlConverter/convertedXMLs
+    command: npm run dev
+
   notifier:
     depends_on:
       - nats
@@ -107,6 +152,7 @@ services:
 
 volumes:
   monitor-data:
+  shared-xml-data:
 
 networks:
   default:

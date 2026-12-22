@@ -1,0 +1,10 @@
+{
+  "ignore": [
+    "convertedXMLs/*",
+    "NASA/*",
+    "SMWG/*",
+    "testing/*",
+    "cleanedXML.xml",
+    "initialXML.xml"
+  ]
+}
