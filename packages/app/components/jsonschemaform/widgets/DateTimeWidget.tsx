@@ -8,7 +8,7 @@ function formatDate(date: string, dateFormatOption: any) {
 
     switch (dateFormatOption) {
         case 'Z':
-            dateValue = zonedTimeToUtc(new Date(date), 'Etc/UTC').toISOString()
+            dateValue = date
             break
 
         default:
@@ -16,6 +16,8 @@ function formatDate(date: string, dateFormatOption: any) {
 
             break
     }
+
+    console.log('before ', date, ' after ', dateValue)
 
     return dateValue
 }
@@ -62,6 +64,12 @@ function DateTimeWidget(props: WidgetProps) {
                 enableTime: true,
                 minuteIncrement: 1,
                 enableSeconds: true,
+
+                ...(dateFormatOption
+                    ? {
+                          dateFormat: dateFormatOption,
+                      }
+                    : {}),
             }}
         />
     )
